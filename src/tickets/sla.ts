@@ -15,7 +15,8 @@ export const SLA_HOURS: Record<Priority, number> = {
 const MINUTE = 60_000;
 
 function isWeekend(date: Date): boolean {
-  return date.getUTCDay() === 6;
+  const day = date.getUTCDay();
+  return day === 0 || day === 6;
 }
 
 function startOfNextBusinessDay(date: Date): Date {
