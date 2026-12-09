@@ -3,6 +3,7 @@ import { paginate } from "../tickets/pagination.js";
 import { searchTickets } from "../tickets/search.js";
 import type { TicketStore } from "../tickets/store.js";
 import type { Customer, NewTicket, Status, Ticket } from "../tickets/types.js";
+import { TICKET_LIST_HTML } from "../ui/ticket-list.js";
 
 export interface ApiResponse {
   status: number;
@@ -60,6 +61,10 @@ export function createApi(store: TicketStore, options: ApiOptions = {}) {
   return function handle(method: string, target: string, body?: unknown): ApiResponse {
     const url = new URL(target, "http://northwind.local");
     const parts = url.pathname.split("/").filter(Boolean);
+
+    if (parts.length === 0 && method === "GET") {
+      return { status: 200, body: TICKET_LIST_HTML, headers: { "content-type": "text/html; charset=utf-8" } };
+    }
 
     if (parts[0] !== "tickets" || parts.length > 2) {
       return { status: 404, body: { error: "not found" } };
