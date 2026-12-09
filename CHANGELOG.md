@@ -3,6 +3,12 @@
 All notable changes to Northwind Desk. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- `GET /tickets/export.csv`: the ticket list as UTF-8 CSV, with the same `q`, `status` and `tag` filters as `GET /tickets`. Free text that starts with a spreadsheet formula character is prefixed with `'`.
+- `createApi(store, { canView })`: tickets the caller cannot see are left out of the list and the export.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

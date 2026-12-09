@@ -11,11 +11,13 @@ createServer((req, res) => {
   req.on("end", () => {
     let status = 500;
     let body: unknown = { error: "internal error" };
+    let headers: Record<string, string> = { "content-type": "application/json" };
     try {
       const raw = Buffer.concat(chunks).toString("utf8");
       const result = handle(req.method ?? "GET", req.url ?? "/", raw ? JSON.parse(raw) : undefined);
       status = result.status;
       body = result.body;
+      if (result.headers) headers = result.headers;
     } catch (error) {
       if (error instanceof SyntaxError) {
         status = 400;
@@ -24,8 +26,8 @@ createServer((req, res) => {
         console.error(error);
       }
     }
-    res.writeHead(status, { "content-type": "application/json" });
-    res.end(JSON.stringify(body));
+    res.writeHead(status, headers);
+    res.end(typeof body === "string" ? body : JSON.stringify(body));
   });
 }).listen(port, () => {
   console.log(`Northwind Desk API listening on http://localhost:${port}`);
