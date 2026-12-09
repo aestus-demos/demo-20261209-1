@@ -1,0 +1,30 @@
+{
+  "name": "northwind-desk",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Northwind Desk: a small help-desk and ticketing API with its domain library.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prelint": "node scripts/ensure-deps.mjs",
+    "lint": "eslint . && tsc --noEmit",
+    "pretest": "node scripts/ensure-deps.mjs",
+    "test": "vitest run",
+    "prehealth": "node scripts/ensure-deps.mjs",
+    "health": "node scripts/run-health.mjs",
+    "prebuild": "node scripts/ensure-deps.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

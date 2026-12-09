@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.health/
+coverage/
+*.log
+.env
+.env.*

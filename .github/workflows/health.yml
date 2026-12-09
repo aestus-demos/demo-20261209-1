@@ -1,0 +1,47 @@
+name: health
+
+# Started only by hand or by the API. Never on a pull request: a failing
+# check there would block the merge.
+#   gh workflow run health -f scenario=<name>
+# On failure, scripts/report-health-failure.mjs sends ONE alert to the
+# Aestus hook (secrets AESTUS_HOOK_URL and AESTUS_HOOK_SECRET). No retry.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Health scenario to run (see demo/README-scenarios.md)
+        required: true
+        type: choice
+        options:
+          - api-validation
+          - billing-proration
+          - priority-escalation
+          - sla-weekend
+          - tickets-pagination
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: health (${{ inputs.scenario }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Run scenario
+        id: scenario
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: npm run health -- "$SCENARIO"
+      - name: Report the failure to Aestus
+        if: failure() && steps.scenario.outcome == 'failure'
+        env:
+          AESTUS_HOOK_URL: ${{ secrets.AESTUS_HOOK_URL }}
+          AESTUS_HOOK_SECRET: ${{ secrets.AESTUS_HOOK_SECRET }}
+        run: node scripts/report-health-failure.mjs
