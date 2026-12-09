@@ -6,6 +6,7 @@ All notable changes to Northwind Desk. The format follows
 ## [Unreleased]
 
 ### Added
+- Ticket list page at `GET /` with status and tag filters and an Export CSV button. The button downloads `GET /tickets/export.csv` for the active filters, shows a loading state, and shows an error message on failure.
 - `GET /tickets/export.csv`: the ticket list as UTF-8 CSV, with the same `q`, `status` and `tag` filters as `GET /tickets`. Free text that starts with a spreadsheet formula character is prefixed with `'`.
 - `createApi(store, { canView })`: tickets the caller cannot see are left out of the list and the export.
 
